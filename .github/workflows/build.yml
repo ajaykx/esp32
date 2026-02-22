@@ -1,0 +1,19 @@
+name: Build ESP32 Firmware
+
+on:
+  push:
+      branches: [ maijobs:
+        build: runs-on: ubuntu-
+            steps:
+                - name: Cht
+                      uses: actions/checkou   - name: Setup Ard      uses: arduino/sarduino-cli  - name: Install ESre
+                            run: |
+                                    arduino-cli core updex
+                                            arduino-cli core i esp32:esp    - name: Compile Sketch
+                                                  run: |
+                                                          arduino-pile --fqbn esp32:esp32:o_nora .
+
+                                                              - name: Uploaware
+                                                                    uses: actions/upd-artifact@v4   with:
+                                                                            name: firmware
+                                                                                    path: build/*
